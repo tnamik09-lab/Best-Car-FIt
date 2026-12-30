@@ -1,0 +1,641 @@
+def car_shop():
+    #This is the list of cars, for each country and type of car
+    cars = {
+        "German": {
+            "Bmw": {
+                "Sedan": [
+                    ("Bmw 3 Series (2020-2025)", 50000),
+                ],
+                "Coupe": [
+                    ("Bmw 4 Series Coupe (2020-2025)", 50000),
+                ],
+                "SUV": [
+                    ("Bmw X5 (2020-2025)", 61000),
+                ]
+            },
+            "Mercedes-Benz": {
+                "Sedan": [
+                    ("Mercedes-Benz C-Class (2020-2025)", 45000),
+                ],
+                "Coupe": [
+                    ("Mercedes-Benz E-Class Coupe (2020-2025)", 65000),
+                ],
+                "SUV": [
+                    ("Mercedes-Benz GLE (2020-2025)", 57000),
+                ]
+            },
+            "Audi": {
+                "Sedan": [
+                    ("Audi A4 (2020-2025)", 40000),
+                ],
+                "Coupe": [
+                    ("Audi TT (2020-2025)", 50000),
+                ],
+                "SUV": [
+                    ("Audi Q7 (2020-2025)", 60000),
+                ]
+            }
+        },
+        "Japanese": {
+            "Toyota": {
+                "Sedan": [
+                    ("Toyota Camry (2020-2025)", 25000),
+                ],
+                "Coupe": [
+                    ("Toyota 86 (2020-2025)", 28000),
+                ],
+                "SUV": [
+                    ("Toyota RAV4 (2020-2025)", 28000),
+                ]
+            },
+            "Honda": {
+                "Sedan": [
+                    ("Honda Accord (2020-2025)", 27000),
+                ],
+                "Coupe": [
+                    ("Honda Civic Coupe (2020-2025)", 24000),
+                ],
+                "SUV": [
+                    ("Honda CR-V (2020-2025)", 30000),
+                ]
+            },
+            "Nissan": {
+                "Sedan": [
+                    ("Nissan Maxima (2020-2025)", 38000),
+                ],
+                "Coupe": [
+                    ("Nissan 370Z (2020-2025)", 30000),
+                ],
+                "SUV": [
+                    ("Nissan Leaf (2020-2025)", 35000),
+                ]
+            }
+        },
+        "American": {
+            "Chevrolet": {
+                "Sedan": [
+                    ("Chevrolet Malibu (2020-2025)", 24000),
+                ],
+                "Coupe": [
+                    ("Chevrolet Camaro (2020-2025)", 25000),
+                ],
+                "SUV": [
+                    ("Chevrolet Tahoe (2020-2025)", 50000),
+                ]
+            },
+            "Ford": {
+                "Sedan": [
+                    ("Ford Fusion (2020-2025)", 23000),
+                ],
+                "Coupe": [
+                    ("Ford Mustang (2020-2025)", 28000),
+                ],
+                "SUV": [
+                    ("Ford Explorer (2020-2025)", 36000),
+                ]
+            },
+            "Dodge": {
+                "Sedan": [
+                    ("Chrysler 300 (2020-2025)", 32000),
+                ],
+                "Coupe": [
+                    ("Dodge Challenger (2020-2025)", 31000),
+                ],
+                "SUV": [
+                    ("Dodge Durango (2020-2025)", 40000),
+                ]
+            }
+        },
+        "Italian": {
+            "Alfa Romeo": {
+                "Sedan": [
+                    ("Alfa Romeo Giulia (2020-2025)", 43000),
+                ],
+                "Coupe": [],
+                "SUV": []
+            },
+            "Maserati": {
+                "Sedan": [
+                    ("Maserati Ghibli (2020-2025)", 75000),
+                ],
+                "Coupe": [],
+                "SUV": [
+                    ("Maserati Levante (2020-2025)", 78000),
+                ]
+            },
+            "Ferrari": {
+                "Sedan": [],
+                "Coupe": [
+                    ("Ferrari Roma (2020-2025)", 220000),
+                ],
+                "SUV": []
+            },
+            "Lamborghini": {
+                "Sedan": [],
+                "Coupe": [
+                    ("Lamborghini Huracan (2020-2025)", 240000),
+                ],
+                "SUV": [
+                    ("Lamborghini Urus (2020-2025)", 230000),
+                ]
+            }
+        },
+        "French": {
+            "Peugeot": {
+                "Sedan": [
+                    ("Peugeot 508 (2020-2025)", 35000),
+                ],
+                "Coupe": [],
+                "SUV": []
+            },
+            "Renault": {
+                "Sedan": [
+                    ("Renault Talisman (2020-2025)", 32000),
+                ],
+                "Coupe": [],
+                "SUV": [
+                    ("Renault Koleos (2020-2025)", 36000),
+                ]
+            },
+            "Citroen": {
+                "Sedan": [],
+                "Coupe": [],
+                "SUV": [
+                    ("Citroen C5 Aircross (2020-2025)", 33000),
+                ]
+            },
+            "Alpine": {
+                "Sedan": [],
+                "Coupe": [
+                    ("Alpine A110 (2020-2025)", 68000),
+                ],
+                "SUV": []
+            }
+        },
+        "UK": {
+            "Jaguar": {
+                "Sedan": [
+                    ("Jaguar XF (2020-2025)", 47000),
+                ],
+                "Coupe": [],
+                "SUV": []
+            },
+            "Bentley": {
+                "Sedan": [
+                    ("Bentley Flying Spur (2020-2025)", 220000),
+                ],
+                "Coupe": [],
+                "SUV": [
+                    ("Bentley Bentayga (2020-2025)", 180000),
+                ]
+            },
+            "Aston Martin": {
+                "Sedan": [],
+                "Coupe": [
+                    ("Aston Martin Vantage (2020-2025)", 140000),
+                ],
+                "SUV": []
+            },
+            "McLaren": {
+                "Sedan": [],
+                "Coupe": [
+                    ("McLaren 720S (2020-2025)", 300000),
+                ],
+                "SUV": []
+            },
+            "Land Rover": {
+                "Sedan": [],
+                "Coupe": [],
+                "SUV": [
+                    ("Land Rover Range Rover (2020-2025)", 95000),
+                ]
+            }
+        },
+        "EV": {
+            "Tesla": {
+                "Sedan": [
+                    ("Tesla Model 3 (2020-2025)", 40000),
+                ],
+                "Coupe": [],
+                "SUV": [
+                    ("Tesla Model X (2020-2025)", 90000),
+                ]
+            },
+            "Lucid": {
+                "Sedan": [
+                    ("Lucid Air (2020-2025)", 77000),
+                ],
+                "Coupe": [],
+                "SUV": []
+            },
+            "Ford": {
+                "Sedan": [],
+                "Coupe": [],
+                "SUV": [
+                    ("Ford Mustang Mach-E (2020-2025)", 55000),
+                ]
+            },
+            "Porsche": {
+                "Sedan": [],
+                "Coupe": [
+                    ("Porsche Taycan (2020-2025)", 85000),
+                ],
+                "SUV": []
+               
+            }
+        }
+    }
+    #This Funcation gives details about each car model for the user 
+    car_specs = {
+    "Bmw 3 Series (2020-2025)": {
+        "MPG": "26 city / 36 highway",
+        "HP": "255 hp",
+        "0-60": "5.6 seconds",
+        "Exterior Colors": ["Black", "White", "Blue", "Gray"],
+        "Interior Colors": ["Black", "Beige", "Red"]
+    },
+    "Bmw 4 Series Coupe (2020-2025)": {
+        "MPG": "24 city / 34 highway",
+        "HP": "255 hp",
+        "0-60": "5.5 seconds",
+        "Exterior Colors": ["Blue", "White", "Black"],
+        "Interior Colors": ["Black", "Red"]
+    },
+    "Bmw X5 (2020-2025)": {
+        "MPG": "21 city / 26 highway",
+        "HP": "335 hp",
+        "0-60": "5.3 seconds",
+        "Exterior Colors": ["White", "Black", "Gray"],
+        "Interior Colors": ["Beige", "Black"]
+    },
+    "Mercedes-Benz C-Class (2020-2025)": {
+        "MPG": "25 city / 35 highway",
+        "HP": "255 hp",
+        "0-60": "6.0 seconds",
+        "Exterior Colors": ["Black", "Silver", "White"],
+        "Interior Colors": ["Black", "Tan"]
+    },
+    "Mercedes-Benz E-Class Coupe (2020-2025)": {
+        "MPG": "23 city / 31 highway",
+        "HP": "362 hp",
+        "0-60": "5.0 seconds",
+        "Exterior Colors": ["Gray", "White", "Red"],
+        "Interior Colors": ["Black", "Brown"]
+    },
+    "Mercedes-Benz GLE (2020-2025)": {
+        "MPG": "20 city / 27 highway",
+        "HP": "255 hp",
+        "0-60": "7.0 seconds",
+        "Exterior Colors": ["Black", "White", "Silver"],
+        "Interior Colors": ["Black", "Beige"]
+    },
+    "Audi A4 (2020-2025)": {
+        "MPG": "24 city / 33 highway",
+        "HP": "201 hp",
+        "0-60": "6.3 seconds",
+        "Exterior Colors": ["Black", "White", "Gray"],
+        "Interior Colors": ["Black", "Brown"]
+    },
+    "Audi TT (2020-2025)": {
+        "MPG": "23 city / 31 highway",
+        "HP": "228 hp",
+        "0-60": "5.3 seconds",
+        "Exterior Colors": ["Red", "Black", "Silver"],
+        "Interior Colors": ["Black", "Red"]
+    },
+    "Audi Q7 (2020-2025)": {
+        "MPG": "19 city / 25 highway",
+        "HP": "248 hp",
+        "0-60": "6.9 seconds",
+        "Exterior Colors": ["White", "Gray", "Black"],
+        "Interior Colors": ["Black", "Beige"]
+    },
+    "Toyota Camry (2020-2025)": {
+        "MPG": "28 city / 39 highway",
+        "HP": "203 hp",
+        "0-60": "7.6 seconds",
+        "Exterior Colors": ["White", "Silver", "Blue"],
+        "Interior Colors": ["Gray", "Black"]
+    },
+    "Toyota 86 (2020-2025)": {
+        "MPG": "21 city / 28 highway",
+        "HP": "228 hp",
+        "0-60": "6.1 seconds",
+        "Exterior Colors": ["Red", "Black", "White"],
+        "Interior Colors": ["Black", "Red"]
+    },
+    "Toyota RAV4 (2020-2025)": {
+        "MPG": "27 city / 35 highway",
+        "HP": "203 hp",
+        "0-60": "8.0 seconds",
+        "Exterior Colors": ["Silver", "White", "Black"],
+        "Interior Colors": ["Black", "Gray"]
+    },
+    "Honda Accord (2020-2025)": {
+        "MPG": "30 city / 38 highway",
+        "HP": "192 hp",
+        "0-60": "7.2 seconds",
+        "Exterior Colors": ["Black", "White", "Gray"],
+        "Interior Colors": ["Black", "Ivory"]
+    },
+    "Honda Civic Coupe (2020-2025)": {
+        "MPG": "25 city / 36 highway",
+        "HP": "158 hp",
+        "0-60": "8.5 seconds",
+        "Exterior Colors": ["Red", "White", "Gray"],
+        "Interior Colors": ["Black", "Gray"]
+    },
+    "Honda CR-V (2020-2025)": {
+        "MPG": "28 city / 34 highway",
+        "HP": "190 hp",
+        "0-60": "7.6 seconds",
+        "Exterior Colors": ["Silver", "Black", "White"],
+        "Interior Colors": ["Black", "Beige"]
+    },
+    "Nissan Maxima (2020-2025)": {
+        "MPG": "20 city / 30 highway",
+        "HP": "300 hp",
+        "0-60": "5.7 seconds",
+        "Exterior Colors": ["Black", "White", "Gray"],
+        "Interior Colors": ["Black", "Beige"]
+    },
+    "Nissan 370Z (2020-2025)": {
+        "MPG": "17 city / 26 highway",
+        "HP": "332 hp",
+        "0-60": "5.1 seconds",
+        "Exterior Colors": ["Red", "Black", "White"],
+        "Interior Colors": ["Black", "Red"]
+    },
+    "Nissan Leaf (2020-2025)": {
+        "MPG": "Electric (123 city / 99 highway MPGe)",
+        "HP": "147 hp",
+        "0-60": "7.4 seconds",
+        "Exterior Colors": ["White", "Gray", "Blue"],
+        "Interior Colors": ["Black", "Gray"]
+    },
+    "Chevrolet Malibu (2020-2025)": {
+        "MPG": "29 city / 36 highway",
+        "HP": "160 hp",
+        "0-60": "8.5 seconds",
+        "Exterior Colors": ["Gray", "White", "Black"],
+        "Interior Colors": ["Black", "Gray"]
+    },
+    "Chevrolet Camaro (2020-2025)": {
+        "MPG": "22 city / 30 highway",
+        "HP": "275 hp",
+        "0-60": "5.4 seconds",
+        "Exterior Colors": ["Yellow", "Red", "Black"],
+        "Interior Colors": ["Black", "Tan"]
+    },
+    "Chevrolet Tahoe (2020-2025)": {
+        "MPG": "15 city / 20 highway",
+        "HP": "355 hp",
+        "0-60": "7.0 seconds",
+        "Exterior Colors": ["Black", "White", "Gray"],
+        "Interior Colors": ["Black", "Beige"]
+    },
+    "Ford Fusion (2020-2025)": {
+        "MPG": "23 city / 34 highway",
+        "HP": "175 hp",
+        "0-60": "8.2 seconds",
+        "Exterior Colors": ["White", "Black", "Silver"],
+        "Interior Colors": ["Black", "Tan"]
+    },
+    "Ford Mustang (2020-2025)": {
+        "MPG": "21 city / 30 highway",
+        "HP": "450 hp",
+        "0-60": "4.2 seconds",
+        "Exterior Colors": ["Red", "Black", "Yellow", "Silver"],
+        "Interior Colors": ["Black", "Tan"]
+    },
+    "Ford Explorer (2020-2025)": {
+        "MPG": "21 city / 28 highway",
+        "HP": "300 hp",
+        "0-60": "6.8 seconds",
+        "Exterior Colors": ["Black", "White", "Blue"],
+        "Interior Colors": ["Black", "Beige"]
+    },
+    "Ferrari Roma (2020-2025)": {
+        "MPG": "17 city / 22 highway",
+        "HP": "612 hp",
+        "0-60": "3.4 seconds",
+        "Exterior Colors": ["Red", "Black", "Silver"],
+        "Interior Colors": ["Black", "Tan"]
+    },
+    "Ferrari F8 Tributo (2020-2025)": {
+        "MPG": "15 city / 19 highway",
+        "HP": "710 hp",
+        "0-60": "2.9 seconds",
+        "Exterior Colors": ["Red", "Yellow", "Blue"],
+        "Interior Colors": ["Black", "Red"]
+    },
+    "Ferrari Purosangue (2023-2025)": {
+        "MPG": "12 city / 17 highway",
+        "HP": "715 hp",
+        "0-60": "3.3 seconds",
+        "Exterior Colors": ["Red", "Black", "Gray"],
+        "Interior Colors": ["Black", "Beige"]
+    },
+    "Lamborghini Huracán (2020-2025)": {
+        "MPG": "13 city / 18 highway",
+        "HP": "631 hp",
+        "0-60": "2.9 seconds",
+        "Exterior Colors": ["Green", "Yellow", "Orange"],
+        "Interior Colors": ["Black", "Red"]
+    },
+    "Lamborghini Aventador (2020-2022)": {
+        "MPG": "9 city / 16 highway",
+        "HP": "769 hp",
+        "0-60": "2.8 seconds",
+        "Exterior Colors": ["Yellow", "Black", "White"],
+        "Interior Colors": ["Black", "Orange"]
+    },
+    "Lamborghini Urus (2020-2025)": {
+        "MPG": "12 city / 17 highway",
+        "HP": "641 hp",
+        "0-60": "3.5 seconds",
+        "Exterior Colors": ["Black", "Gray", "White"],
+        "Interior Colors": ["Black", "Red"]
+    },
+    "Peugeot 508 (2020-2025)": {
+        "MPG": "29 city / 40 highway",
+        "HP": "180 hp",
+        "0-60": "8.0 seconds",
+        "Exterior Colors": ["Gray", "White", "Blue"],
+        "Interior Colors": ["Black", "Gray"]
+    },
+    "Peugeot RCZ (2010-2015)": {
+        "MPG": "24 city / 34 highway",
+        "HP": "197 hp",
+        "0-60": "7.5 seconds",
+        "Exterior Colors": ["White", "Black", "Silver"],
+        "Interior Colors": ["Black", "Brown"]
+    },
+    "Peugeot 3008 (2020-2025)": {
+        "MPG": "28 city / 39 highway",
+        "HP": "180 hp",
+        "0-60": "8.9 seconds",
+        "Exterior Colors": ["Blue", "White", "Gray"],
+        "Interior Colors": ["Black", "Beige"]
+    },
+    "Jaguar XF (2020-2025)": {
+        "MPG": "25 city / 33 highway",
+        "HP": "246 hp",
+        "0-60": "6.5 seconds",
+        "Exterior Colors": ["Black", "White", "Gray"],
+        "Interior Colors": ["Black", "Tan"]
+    },
+    "Jaguar F-Type (2020-2025)": {
+        "MPG": "17 city / 24 highway",
+        "HP": "444 hp",
+        "0-60": "4.4 seconds",
+        "Exterior Colors": ["Red", "Black", "Blue"],
+        "Interior Colors": ["Black", "Red"]
+    },
+    "Land Rover Range Rover Sport (2020-2025)": {
+        "MPG": "19 city / 24 highway",
+        "HP": "355 hp",
+        "0-60": "6.2 seconds",
+        "Exterior Colors": ["Black", "White", "Green"],
+        "Interior Colors": ["Black", "Ivory"]
+    },
+    "Tesla Model 3 (2020-2025)": {
+        "MPG": "Electric (138 city / 126 highway MPGe)",
+        "HP": "283 hp",
+        "0-60": "5.8 seconds",
+        "Exterior Colors": ["White", "Red", "Blue"],
+        "Interior Colors": ["Black", "White"]
+    },
+    "Tesla Model S (2020-2025)": {
+        "MPG": "Electric (124 city / 115 highway MPGe)",
+        "HP": "670 hp",
+        "0-60": "3.1 seconds",
+        "Exterior Colors": ["Black", "White", "Gray"],
+        "Interior Colors": ["Black", "Cream"]
+    },
+    "Tesla Model X (2020-2025)": {
+        "MPG": "Electric (107 city / 97 highway MPGe)",
+        "HP": "670 hp",
+        "0-60": "3.8 seconds",
+        "Exterior Colors": ["White", "Red", "Black"],
+        "Interior Colors": ["Black", "White"]
+    },
+    "Rivian R1T (2022-2025)": {
+        "MPG": "Electric (74 city / 66 highway MPGe)",
+        "HP": "835 hp",
+        "0-60": "3.0 seconds",
+        "Exterior Colors": ["Blue", "Green", "Gray"],
+        "Interior Colors": ["Black", "Forest Green"]
+    },
+    "Rivian R1S (2022-2025)": {
+        "MPG": "Electric (73 city / 65 highway MPGe)",
+        "HP": "835 hp",
+        "0-60": "3.1 seconds",
+        "Exterior Colors": ["Silver", "Black", "Yellow"],
+        "Interior Colors": ["Black", "Beige"]
+    },
+    "Lucid Air (2022-2025)": {
+        "MPG": "Electric (131 city / 131 highway MPGe)",
+        "HP": "480 hp",
+        "0-60": "4.0 seconds",
+        "Exterior Colors": ["White", "Gray", "Red"],
+        "Interior Colors": ["White", "Black"]
+    }
+}
+# Those are the list of details for each car on the list
+    print("Welcome to the Elite Car's!")
+
+    while True:
+        # Asks the user if they would like to start shopping
+        start = input("Would you like to start? (yes/no): ").lower()
+
+        if start == "yes":
+            try:
+                # Asks the user for their budget
+                budget = int(input("How much money do you have to spend on a car? "))
+            except ValueError:
+                print("Please enter a valid number for your budget.")
+                continue
+
+            # Asks the user for what country they would like their car from
+            country = input("What country of cars do you like? (German, Japanese, American, Italian, French, UK, EV): ").capitalize()
+            if country not in cars:
+                print("Sorry, we don't have cars from that country.")
+                continue
+
+            # Shows the car brands based on the selected country
+            brands = list(cars[country].keys())
+            print(f"Available brands in {country}: {', '.join(brands)}")
+            brand = input(f"Which brand would you like to explore? ({', '.join(brands)}): ").capitalize()
+
+            if brand not in cars[country]:
+                print("Sorry, we don't have that brand.")
+                continue
+
+            # Asks for a type of car (Sedan, Coupe, SUV)
+            car_type = input("What type of car do you like? (Sedan, Coupe, SUV): ").capitalize()
+            if car_type not in cars[country][brand]:
+                print(f"Sorry, we don't have that type of car from {brand}.")
+                continue
+
+            # Filters the cars based on the users budget
+            available_cars = [
+                car for car in cars[country][brand][car_type] if car[1] <= budget
+            ]
+
+            if available_cars:
+                print("Here are some cars within your budget:")
+                for i, car in enumerate(available_cars, 1):
+                    print(f"{i}. {car[0]} (${car[1]:,})")
+
+                # Asks the user to choose a car
+                select_car = input("Would you like to select a car from the list? Enter the number or 'no' to go back: ")
+                if select_car.lower() != 'no':
+                    try:
+                        car_index = int(select_car) - 1
+                        if 0 <= car_index < len(available_cars):
+                            selected_car = available_cars[car_index]
+                            print(f"\nYou selected: {selected_car[0]} for ${selected_car[1]:,}.")
+
+                            # Asks the user if they want more details about the car
+                            more_info = input("Would you like more details about this car? (yes/no): ").lower()
+                            if more_info == "yes":
+                                car_name = selected_car[0]
+                                specs = car_specs.get(car_name)
+                                if specs:
+                                    print(f"\nDetails for {car_name}:")
+                                    print(f"MPG: {specs['MPG']}")
+                                    print(f"Horsepower: {specs['HP']}")
+                                    print(f"0-60 mph: {specs['0-60']}")
+                                    print(f"Available Exterior Colors: {', '.join(specs['Exterior Colors'])}")
+                                    print(f"Available Interior Colors: {', '.join(specs['Interior Colors'])}")
+                                else:
+                                    print("Sorry, no additional details are available for this car yet.")
+
+                            # Asks the user if they want to look at more cars
+                            look_more = input("\nWould you like to look at more cars? (yes/no): ").lower()
+                            if look_more == "no":
+                                print("Thank you for using Elite Car's! I hope you Enjoy your new Vehicle")
+                                break
+                            else:
+                                print("\nLet's find you another great car!\n")
+                        else:
+                            print("Invalid selection.")
+                    except ValueError:
+                        print("Please enter a valid number.")
+            else:
+                print("Sorry, we couldn't find any cars within your budget for your preferences.")
+
+        #Ask the user if they would like to keep shopping or not
+        elif start == "no":
+            print("Thank you, have a good day!")
+            restart = input("Would you like to return and start over? (yes/no): ").lower()
+            if restart == "no":
+                break
+        else:
+            print("Please answer with a 'yes' or 'no'.")
+
+
+car_shop()
+
+
